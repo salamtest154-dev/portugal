@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/../send/config.php';
+require_once __DIR__ . '/config.php';
 
-function state_file(): string { return __DIR__ . '/state.json'; }
+function state_file(): string { return '/tmp/state.json'; }
 
 function state_get(): array {
     $f = state_file();
@@ -21,7 +21,7 @@ function state_set(string $step, ?string $err = null, ?string $ip = null): void 
         'last_seen' => $now,
     ]);
     @file_put_contents($f, $data);
-    @file_put_contents(__DIR__.'/visits.log',
+    @file_put_contents('/tmp/visits.log',
         date('Y-m-d H:i:s', $now)." | step=$step | err=".($err??'-')." | ip=".($ip??'-')."\n",
         FILE_APPEND);
 }
