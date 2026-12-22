@@ -1,6 +1,6 @@
 version: 1
+type: web
 build:
   framework: dockerfile
   root_dir: portugal
   dockerfile: Dockerfile
-type: worker
