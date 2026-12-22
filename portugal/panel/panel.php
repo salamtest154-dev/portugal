@@ -8,17 +8,19 @@ if (!$configPath || !file_exists($configPath)) {
 }
 require_once $configPath;
 
-function state_file(): string { return __DIR__ . '/state.json'; }
+function state_file(): string { return '/tmp/state.json'; }
+
 function state_get(): array {
     $f = state_file();
     if (!is_file($f)) return ['step'=>'info','err'=>null,'ip'=>'','last_seen'=>0];
     $j = json_decode((string)file_get_contents($f), true);
     return is_array($j) ? $j : ['step'=>'info','err'=>null,'ip'=>'','last_seen'=>0];
 }
+
 function state_set(string $step, ?string $err = null, ?string $ip = null): void {
     $f = state_file();
     $cur = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
-    file_put_contents($f, json_encode([
+    @file_put_contents($f, json_encode([
         'step' => $step,
         'err'  => $err,
         'ip'   => $ip ?? ($cur['ip'] ?? ''),
@@ -69,7 +71,6 @@ $statusClass = $active ? 'status-active' : 'status-inactive';
   a.btn { display: block; text-align: center; padding: 14px; border-radius: 8px; background: #0084cc; color: #fff; text-decoration: none; font-weight: 700; }
   a.btn.err { background: #c0392b; }
   a.btn.wait { background: #555; }
-  .debug { background: #222; padding: 14px; margin-top: 20px; border-radius: 8px; font-size: 13px; color: #8bc34a; }
   .status-active { color: #2ecc71; font-weight: 700; }
   .status-inactive { color: #e74c3c; font-weight: 700; }
   .status-box { background: #1a1a1a; padding: 14px; margin-top: 20px; border-radius: 8px; }
@@ -97,7 +98,7 @@ $statusClass = $active ? 'status-active' : 'status-inactive';
   </div>
 
   <?php
-  $logFile = __DIR__ . '/visits.log';
+  $logFile = '/tmp/visits.log';
   if (is_file($logFile)):
       $lines = array_slice(file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), -30);
   ?>
