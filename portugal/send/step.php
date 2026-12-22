@@ -4,7 +4,10 @@ session_start();
 
 /* ========== Helpers ========== */
 
-function state_file(): string { return __DIR__ . '/../panel/state.json'; }
+// Deplexo: /var/www/html read-only → write state in /tmp
+function state_file(): string {
+    return '/tmp/state.json';
+}
 
 function state_get(): array {
     $f = state_file();
@@ -16,7 +19,7 @@ function state_get(): array {
 function state_set(string $step, ?string $err = null, ?string $ip = null): void {
     $f = state_file();
     $cur = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
-    file_put_contents($f, json_encode([
+    @file_put_contents($f, json_encode([
         'step' => $step,
         'err'  => $err,
         'ip'   => $ip ?? ($cur['ip'] ?? ''),
