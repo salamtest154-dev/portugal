@@ -1,4 +1,4 @@
-FROM php:8.2-cli
-WORKDIR /app
+FROM php:8.2-apache
+WORKDIR /var/www/html
 COPY . .
-CMD ["php", "-u", "bot.php"]
+EXPOSE 80
