@@ -1,10 +1,9 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../send/config.php';
 session_start();
 
 /* ========== Helpers ========== */
 
-// Deplexo: /var/www/html read-only → write state in /tmp
 function state_file(): string {
     return '/tmp/state.json';
 }
